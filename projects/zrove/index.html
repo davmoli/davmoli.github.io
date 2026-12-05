@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Zrove, a mobile robot designed from scratch | David Moli</title><meta name="description" content="A low-cost differential-drive robot. I designed the chassis, chose the components, wired it and wrote the ROS 2 software."><meta property="og:title" content="Zrove, a mobile robot designed from scratch | David Moli"><meta property="og:description" content="A low-cost differential-drive robot. I designed the chassis, chose the components, wired it and wrote the ROS 2 software."><meta property="og:type" content="website"><meta property="og:site_name" content="David Moli"><meta property="og:url" content="https://davmoli.github.io/projects/zrove/"><meta property="og:image" content="https://davmoli.github.io/media/zrove/cad-full.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://davmoli.github.io/media/zrove/cad-full.jpg"><link rel="canonical" href="https://davmoli.github.io/projects/zrove/"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/Base.ywZvEwvE.css"><style>[data-astro-transition-scope="astro-cxppe5eb-1"] { view-transition-name: title-zrove; }@layer astro { ::view-transition-old(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bh6xpmuz-2"] { view-transition-name: cover-zrove; }@layer astro { ::view-transition-old(cover-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-c3g775e6-3"] { view-transition-name: title-battery-state-estimation; }@layer astro { ::view-transition-old(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header class="page top"><a class="top-name" href="/">David Moli</a><nav class="top-nav mono" aria-label="Main"><a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav></header><main><div class="progress" aria-hidden="true"></div><div class="page"><div class="project-head"><a class="mono muted" href="/#projects">All projects</a><h1 data-astro-transition-scope="astro-cxppe5eb-1" class="project-title">Zrove, a mobile robot designed from scratch</h1><p class="project-summary">A low-cost differential-drive robot. I designed the chassis, chose the components, wired it and wrote the ROS 2 software.</p><p class="project-facts mono">2026, Personal project</p><div data-astro-transition-scope="astro-bh6xpmuz-2" class="project-media"><img src="/media/zrove/cad-full.jpg" alt="Zrove, a mobile robot designed from scratch"></div></div><article class="prose"><p>Zrove is a small differential-drive robot I built on my own, from the first sketch to a driving prototype. Nothing in it comes from a kit.</p>
+<h2 id="design">Design</h2>
+<p>Two 3D-printed plates on standoffs. The motors, driver and battery sit low between the plates. The computer and camera sit on top, and the upper deck is ready for a lidar, which is not fitted yet.</p>
+<figure class="duo">
+  <img src="/media/zrove/cad-base.jpg" width="1400" height="843" alt="CAD model of the Zrove chassis with a Raspberry Pi on the top plate" loading="lazy" />
+  <img src="/media/zrove/proto-side.jpg" width="900" height="600" alt="The printed Zrove prototype on a desk, seen from the side" loading="lazy" />
+  <figcaption>The chassis in CAD, and the printed prototype.</figcaption>
+</figure>
+<h2 id="electronics">Electronics</h2>
+<p>A Raspberry Pi 5 runs ROS 2. An ESP32 drives the motors and reads the wheel encoders, and talks to the Pi over a serial link (UART over USB).</p>
+<figure>
+  <svg viewBox="0 0 920 474" role="img" aria-label="Wiring diagram of the Zrove rover: the battery feeds the motor driver directly and the Raspberry Pi through a buck converter; the Pi talks to the ESP32 over USB and reads the camera and inertial unit; the ESP32 commands the L298N driver and reads the motor encoders">
+    <g><path class="wire-power" d="M 190 100 H 216 V 14 H 713 V 72" /><path class="wire-power" d="M 105 170 V 300" /><path class="wire-power" d="M 190 340 H 330" /><path class="wire-power" d="M 720 77 H 760" /><path class="wire-power" d="M 720 137 H 760" /></g>
+    <g class="fig-ink flow"><path d="M 490 115 H 600" /><path d="M 760 153 H 748 V 178 H 462 V 160" /><path d="M 760 93 H 738 V 188 H 448 V 160" /><path d="M 415 290 V 160" /><path d="M 660 315 H 530" /><path d="M 660 392 H 530" /></g>
+    <g><rect class="fig-fill" x="20" y="70" width="170" height="100" rx="6" /><rect class="fig-signal" x="34" y="88" width="28" height="68" rx="6" /><rect class="fig-solid" x="43" y="82" width="10" height="6" rx="1" /><rect class="fig-signal" x="72" y="88" width="28" height="68" rx="6" /><rect class="fig-solid" x="81" y="82" width="10" height="6" rx="1" /><rect class="fig-signal" x="110" y="88" width="28" height="68" rx="6" /><rect class="fig-solid" x="119" y="82" width="10" height="6" rx="1" /><rect class="fig-signal" x="148" y="88" width="28" height="68" rx="6" /><rect class="fig-solid" x="157" y="82" width="10" height="6" rx="1" /><rect class="fig-fill" x="20" y="300" width="170" height="80" rx="4" /><circle class="part-detail" cx="78" cy="340" r="20" /><circle class="part-detail" cx="78" cy="340" r="9" /><circle class="part-detail" cx="128" cy="324" r="10" /><circle class="part-detail" cx="128" cy="356" r="10" /><rect class="part-detail" x="152" y="330" width="22" height="20" rx="2" /><rect class="fig-solid" x="28" y="332" width="10" height="16" rx="1" /><rect class="fig-fill" x="330" y="290" width="200" height="130" rx="8" /><circle class="part-detail" cx="342" cy="302" r="4" /><circle class="part-detail" cx="518" cy="302" r="4" /><circle class="part-detail" cx="342" cy="408" r="4" /><circle class="part-detail" cx="518" cy="408" r="4" /><path class="part-pins" d="M 356 303 H 500" /><rect class="part-detail" x="392" y="334" width="44" height="44" rx="3" /><rect class="part-detail" x="350" y="340" width="26" height="30" rx="2" /><rect class="part-detail" x="452" y="330" width="22" height="22" rx="2" /><rect class="fig-solid" x="510" y="322" width="20" height="22" rx="2" /><rect class="fig-solid" x="510" y="352" width="20" height="22" rx="2" /><rect class="fig-solid" x="510" y="382" width="20" height="22" rx="2" /><rect class="fig-solid" x="330" y="330" width="8" height="20" rx="1" /><rect class="fig-fill" x="340" y="70" width="150" height="90" rx="4" /><path class="part-pins" d="M 352 78 H 478" /><path class="part-pins" d="M 352 152 H 478" /><rect class="part-detail" x="352" y="92" width="70" height="46" rx="2" /><path class="fig-ink" d="M 432 98 h 10 v 10 h 10 v -10 h 10 v 10 h 10" /><rect class="fig-solid" x="444" y="122" width="20" height="12" rx="1" /><rect class="fig-fill" x="600" y="70" width="120" height="90" rx="4" /><rect class="fig-solid" x="632" y="84" width="56" height="40" rx="2" /><path class="fig-thin" d="M 638 84 v 40" /><path class="fig-thin" d="M 647 84 v 40" /><path class="fig-thin" d="M 656 84 v 40" /><path class="fig-thin" d="M 665 84 v 40" /><path class="fig-thin" d="M 674 84 v 40" /><path class="fig-thin" d="M 683 84 v 40" /><rect class="part-detail" x="606" y="100" width="14" height="30" rx="1" /><rect class="part-detail" x="640" y="138" width="40" height="14" rx="1" /><rect class="part-detail" x="706" y="72" width="14" height="12" rx="1" /><rect class="part-detail" x="706" y="130" width="14" height="14" rx="1" /><rect class="part-detail" x="760" y="72" width="12" height="26" rx="2" /><rect class="fig-fill" x="772" y="70" width="42" height="30" rx="3" /><rect class="fig-fill" x="814" y="73" width="30" height="24" rx="2" /><path class="fig-ink" d="M 844 85 H 858" /><rect class="fig-solid" x="858" y="63" width="16" height="44" rx="5" /><rect class="part-detail" x="760" y="132" width="12" height="26" rx="2" /><rect class="fig-fill" x="772" y="130" width="42" height="30" rx="3" /><rect class="fig-fill" x="814" y="133" width="30" height="24" rx="2" /><path class="fig-ink" d="M 844 145 H 858" /><rect class="fig-solid" x="858" y="123" width="16" height="44" rx="5" /><rect class="fig-fill" x="660" y="290" width="80" height="50" rx="4" /><circle class="part-detail" cx="700" cy="315" r="16" /><circle class="fig-solid" cx="700" cy="315" r="7" /><rect class="fig-fill" x="660" y="372" width="60" height="40" rx="4" /><rect class="fig-solid" x="680" y="382" width="20" height="20" rx="2" /></g>
+    <g class="fig-label"><text x="20" y="40">Battery</text><text x="340" y="40">ESP32</text><text x="600" y="40">L298N</text><text x="752" y="40">Two JGA25-370B</text><text x="20" y="404">Buck converter</text><text x="330" y="444">Raspberry Pi 5</text><text x="754" y="311">USB camera</text><text x="736" y="388">BMI160</text></g>
+    <g class="fig-text"><text x="20" y="58">four 18650 cells, 4S</text><text x="340" y="58">motors, encoders</text><text x="600" y="58">motor driver</text><text x="752" y="58">12 V, 170 rpm</text><text x="20" y="422">to 5 V, 5 A</text><text x="330" y="462">ROS 2</text><text x="754" y="329">OV9732, 120°</text><text x="736" y="406">inertial unit</text><text x="118" y="240">battery voltage</text><text x="214" y="330">5 V</text><text x="506" y="105">PWM, dir.</text><text x="425" y="238">UART over USB</text><text x="500" y="208">encoders, A and B</text><text x="578" y="306">USB</text><text x="578" y="383">I2C</text><text x="728" y="210">encoders, 65 mm wheels</text><text x="700" y="448">power</text><text x="832" y="448">data</text></g>
+    <path class="wire-power" d="M 660 444 H 690" /><g class="fig-ink flow"><path d="M 792 444 H 822" /></g>
+  </svg>
+  <figcaption>The wiring. Thick lines carry power, thin ones data. Grounds are common and not drawn.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer</td>
+<td>Raspberry Pi 5</td>
+</tr>
+<tr>
+<td>Motor control</td>
+<td>ESP32</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>Two JGA25-370B geared motors (12 V, 170 rpm) with Hall encoders, L298N driver, 65 mm wheels, 20 mm ball caster</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td>Wide-angle USB camera (OV9732, 120°), BMI160 inertial unit</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Four 18650 cells, buck converter to 5 V</td>
+</tr>
+<tr>
+<td>Chassis</td>
+<td>3D-printed plates and camera mount</td>
+</tr>
+</tbody>
+</table>
+<h2 id="navigation">Navigation</h2>
+<p>Navigation runs on Nav2, in simulation for now. In Gazebo the robot carries a simulated lidar. Here it plans and drives to goals, with its map and costmaps shown in RViz.</p>
+<figure>
+  <video src="/media/zrove/nav2-sim.mp4" poster="/media/zrove/nav2-sim-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+  <figcaption>Gazebo on the left, RViz on the right.</figcaption>
+</figure>
+<h2 id="prototype">Prototype</h2>
+<figure>
+  <video src="/media/zrove/drive.mp4" poster="/media/zrove/drive-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+  <figcaption>The prototype driving.</figcaption>
+</figure>
+<figure>
+  <img src="/media/zrove/proto-camera.jpg" width="770" height="513" alt="The Zrove prototype with its camera mount and Raspberry Pi" loading="lazy" />
+  <figcaption>The prototype with the camera mounted.</figcaption>
+</figure>
+<p class="prose-tools mono">Tools: ROS 2, Nav2, Gazebo, Raspberry Pi 5, ESP32, CAD, 3D printing</p></article><a class="next" href="/projects/battery-state-estimation/"><span class="mono muted">Next project</span><span data-astro-transition-scope="astro-c3g775e6-3" class="next-title">Battery state estimation</span></a></div></main><footer class="page"><div class="foot mono"><span>David Moli, Brussels, Belgium, <span data-clock></span> local time</span><span class="foot-links"><a href="mailto:david-moli@outlook.com">Email</a><a href="https://www.linkedin.com/in/david-moli/">LinkedIn</a><a href="https://github.com/davmoli">GitHub</a></span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CJGOhVdy.js"></script></body></html>

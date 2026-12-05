@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>iXi, an autonomous golf trolley | David Moli</title><meta name="description" content="Navigation, computer vision and motor control for a robot that follows golfers around the course."><meta property="og:title" content="iXi, an autonomous golf trolley | David Moli"><meta property="og:description" content="Navigation, computer vision and motor control for a robot that follows golfers around the course."><meta property="og:type" content="website"><meta property="og:site_name" content="David Moli"><meta property="og:url" content="https://davmoli.github.io/projects/ixi-golf-trolley/"><meta property="og:image" content="https://davmoli.github.io/media/ixi/ixi.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://davmoli.github.io/media/ixi/ixi.jpg"><link rel="canonical" href="https://davmoli.github.io/projects/ixi-golf-trolley/"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/Base.ywZvEwvE.css"><style>[data-astro-transition-scope="astro-cxppe5eb-1"] { view-transition-name: title-ixi-golf-trolley; }@layer astro { ::view-transition-old(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bh6xpmuz-2"] { view-transition-name: cover-ixi-golf-trolley; }@layer astro { ::view-transition-old(cover-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-c3g775e6-3"] { view-transition-name: title-zrove; }@layer astro { ::view-transition-old(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-zrove) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header class="page top"><a class="top-name" href="/">David Moli</a><nav class="top-nav mono" aria-label="Main"><a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav></header><main><div class="progress" aria-hidden="true"></div><div class="page"><div class="project-head"><a class="mono muted" href="/#projects">All projects</a><h1 data-astro-transition-scope="astro-cxppe5eb-1" class="project-title">iXi, an autonomous golf trolley</h1><p class="project-summary">Navigation, computer vision and motor control for a robot that follows golfers around the course.</p><p class="project-facts mono">2025 – 2026, Botronics, Robotics Engineer. See <a href="https://www.ixi.golf/">ixi.golf</a></p><div data-astro-transition-scope="astro-bh6xpmuz-2" class="project-media"><img src="/media/ixi/ixi.jpg" alt="iXi, an autonomous golf trolley"></div></div><article class="prose"><p>iXi is an autonomous golf trolley with on-board AI, autonomous navigation and a screen app. I followed it from prototype to industrialization: from engineering validation (EVT) to production validation (PVT), with over 250 pre-orders.</p>
+<h2 id="following-the-golfer">Following the golfer</h2>
+<p>The trolley follows its golfer using vision. I built that pipeline, from benchmarking models to running it in real time on the robot’s NVIDIA Jetson.</p>
+<p>A detector finds the people in each camera frame. I chose RF-DETR after comparing several state-of-the-art models. A BoT-SORT tracker then gives each person a stable identity, so the robot keeps following the right one when somebody walks in front or the golfer is hidden for a moment. The stereo depth gives the distance to the golfer and is also used to avoid obstacles.</p>
+<figure>
+  <svg viewBox="0 0 920 300" role="img" aria-label="Vision pipeline: stereo camera, detector, tracker, target golfer, follow behavior">
+    <defs>
+      <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="fig-solid" d="M 0 0 L 10 5 L 0 10 z" />
+      </marker>
+    </defs>
+    <g class="fig-ink flow" marker-end="url(#tip)">
+      <path d="M 163 54 H 197" /><path d="M 349 54 H 383" /><path d="M 535 54 H 569" /><path d="M 721 54 H 755" />
+    </g>
+    <g class="fig-fill">
+      <rect x="13" y="22" width="150" height="64" rx="4" /><rect x="199" y="22" width="150" height="64" rx="4" />
+      <rect x="385" y="22" width="150" height="64" rx="4" /><rect x="571" y="22" width="150" height="64" rx="4" />
+      <rect x="757" y="22" width="150" height="64" rx="4" />
+      <rect x="290" y="132" width="340" height="150" rx="4" />
+    </g>
+    <g class="fig-label">
+      <text x="27" y="50">Stereo camera</text><text x="213" y="50">Detector</text><text x="399" y="50">Tracker</text>
+      <text x="585" y="50">Target golfer</text><text x="771" y="50">Follow</text>
+    </g>
+    <g class="fig-text">
+      <text x="27" y="70">frames</text><text x="213" y="70">RF-DETR</text><text x="399" y="70">BoT-SORT</text>
+      <text x="585" y="70">one stable id</text><text x="771" y="70">Nav2 behavior</text>
+    </g>
+<g data-tracker>
+      <text class="fig-text" x="304" y="152" data-tracker-note>following id 7</text>
+      <g data-person="9"><rect class="trk" x="-15" y="202" width="30" height="50" /><text class="fig-text" x="0" y="270" text-anchor="middle">id 9</text></g>
+      <g data-person="7"><rect class="trk trk-target" x="-20" y="186" width="40" height="66" /><text class="fig-text" x="0" y="270" text-anchor="middle">id 7</text></g>
+      <g data-person="3"><rect class="trk" x="-17" y="178" width="34" height="74" /><text class="fig-text" x="0" y="172" text-anchor="middle">id 3</text></g>
+    </g>
+  </svg>
+  <figcaption>Detection and tracking, then the follow behavior. In the frame, the golfer keeps the same identity when someone walks in front.</figcaption>
+</figure>
+<h2 id="motor-control">Motor control</h2>
+<p>I led the request for quotation for the drive motors, which are permanent-magnet synchronous motors: I wrote the technical specification, compared the suppliers’ answers, and designed the field-oriented control.</p>
+<figure class="live" data-foc>
+  <svg viewBox="0 0 920 320" role="img" aria-label="A motor under field-oriented control, simulated live: the rotor turns, the three phase currents alternate, and in the rotor's frame they are two steady values"></svg>
+  <div class="bt-bar">
+    <label class="live-knob">Torque request <input type="range" min="-100" max="100" value="60" aria-label="Torque request" /></label>
+    <span class="bt-tick" data-foc-out></span>
+  </div>
+  <figcaption>Field-oriented control simulated in your browser, slowed down, not the trolley's code. Seen from the rotor, the three alternating currents become two steady values: flux and torque.</figcaption>
+</figure>
+<h2 id="navigation">Navigation</h2>
+<p>ROS 2 and Nav2: path planning, state estimation and recovery behaviors, and Nav2 keepout zones that keep the trolley out of bunkers and water.</p>
+<p>To know where it is, the trolley fuses its sensors with an Extended Kalman Filter, using robot_localization. There is no SLAM: golf courses are mapped in advance, with their bunkers, ponds and greens.</p>
+<figure class="live" data-ekf>
+  <svg viewBox="0 0 920 340" role="img" aria-label="An Extended Kalman Filter localizing a robot, simulated live: wheel and gyro odometry drifts, GPS fixes are noisy, and the filter combines them"></svg>
+  <div class="bt-bar">
+    <span class="bt-status" data-ekf-out></span>
+    <button type="button" aria-pressed="false">Cut the GPS</button>
+  </div>
+  <figcaption>An Extended Kalman Filter running in your browser on a made-up loop, not the trolley's code or data. Wheels and gyro drift, GPS is noisy, and the filter combines them.</figcaption>
+</figure>
+<p>I was also sponsorship lead for ROSCon Belgium 2026.</p>
+<h2 id="the-product">The product</h2>
+<figure class="trio">
+  <img src="/media/ixi/detail-wheels.jpg" alt="Close view of the iXi drive wheels and chassis" width="720" height="840" loading="lazy" />
+  <img src="/media/ixi/detail-screen.jpg" alt="The iXi screen showing a golf course map" width="720" height="840" loading="lazy" />
+  <img src="/media/ixi/detail-handle.jpg" alt="The iXi handlebar with its screen" width="720" height="840" loading="lazy" />
+  <figcaption>Details of the final product. Images: Botronics.</figcaption>
+</figure>
+<figure>
+  <img src="/media/ixi/front-folded.jpg" alt="The folded iXi seen from the front" width="1400" height="788" loading="lazy" />
+  <figcaption>Folded, seen from the front.</figcaption>
+</figure>
+<h2 id="from-prototype-to-product">From prototype to product</h2>
+<figure class="duo sq">
+  <img src="/media/ixi/first-prototype.jpg" alt="The first iXi prototype on grass" width="900" height="896" loading="lazy" />
+  <img src="/media/ixi/final-design.jpg" alt="Side view of the final iXi design" width="900" height="896" loading="lazy" />
+  <figcaption>The first prototype, and the final design.</figcaption>
+</figure>
+<h2 id="talks">Talks</h2>
+<ul>
+<li><strong>FOSDEM 2026</strong>, Robotics and Simulation devroom. I co-presented <a href="https://fosdem.org/2026/schedule/event/M38A3V-botronics-robotics-tech-stack/">The Technical Stacks Behind Botronics’ iXi Autonomous Golf Trolley</a>: behaviors and control, simulation, fleet management, monitoring and user interfaces. The 45-minute recording and the slides are on that page.</li>
+<li><strong>Robotics in Belgium (ROBIB), meetup #2</strong>, Brussels, June 2026. I co-wrote and co-presented a lightning talk on the overall iXi stack, to about 100 people from the Belgian robotics community. See the <a href="https://robib.be/events/meetup-2/">event recap</a>.</li>
+</ul>
+<p class="prose-tools mono">Tools: ROS 2, Nav2, Computer Vision, Jetson, FOC</p></article><a class="next" href="/projects/zrove/"><span class="mono muted">Next project</span><span data-astro-transition-scope="astro-c3g775e6-3" class="next-title">Zrove, a robot from scratch</span></a></div></main><footer class="page"><div class="foot mono"><span>David Moli, Brussels, Belgium, <span data-clock></span> local time</span><span class="foot-links"><a href="mailto:david-moli@outlook.com">Email</a><a href="https://www.linkedin.com/in/david-moli/">LinkedIn</a><a href="https://github.com/davmoli">GitHub</a></span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CJGOhVdy.js"></script></body></html>

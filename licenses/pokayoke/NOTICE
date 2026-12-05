@@ -1,0 +1,18 @@
+pokayoke-policy
+Copyright 2026 David Moli. Licensed under the Apache License, Version 2.0; see LICENSE.
+
+This folder includes work by others, all under the Apache License, Version 2.0:
+
+MuJoCo (mujoco.wasm, and its loader inside pokayoke.js)
+  From the npm package @mujoco/mujoco 4.0.1 by Google DeepMind, unchanged.
+  https://github.com/google-deepmind/mujoco
+
+Franka Emika Panda model (scene.xml, panda.json)
+  From MuJoCo Menagerie by Google DeepMind, itself derived from Franka Emika's
+  franka_ros description.
+  https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda
+  Changed: scene.xml keeps the Panda's bodies, joints, inertias and actuators,
+  replaces its meshes with collision boxes on the gripper only, adds gravity
+  compensation and a stiffer gripper actuator, and adds the table, the plate and
+  the parts. panda.json holds the visual meshes, merged per link and reduced from
+  135 000 to 38 000 triangles.

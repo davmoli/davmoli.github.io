@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Battery state of health and state of charge estimation | David Moli</title><meta name="description" content="Master thesis. A neural network estimates how much capacity a lithium-ion cell has lost, and feeds a fast electrochemical model so its state-of-charge estimate stays accurate as the cell ages."><meta property="og:title" content="Battery state of health and state of charge estimation | David Moli"><meta property="og:description" content="Master thesis. A neural network estimates how much capacity a lithium-ion cell has lost, and feeds a fast electrochemical model so its state-of-charge estimate stays accurate as the cell ages."><meta property="og:type" content="website"><meta property="og:site_name" content="David Moli"><meta property="og:url" content="https://davmoli.github.io/projects/battery-state-estimation/"><meta property="og:image" content="https://davmoli.github.io/media/thesis/banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://davmoli.github.io/media/thesis/banner.png"><link rel="canonical" href="https://davmoli.github.io/projects/battery-state-estimation/"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/Base.ywZvEwvE.css"><style>[data-astro-transition-scope="astro-cxppe5eb-1"] { view-transition-name: title-battery-state-estimation; }@layer astro { ::view-transition-old(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bh6xpmuz-2"] { view-transition-name: cover-battery-state-estimation; }@layer astro { ::view-transition-old(cover-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-battery-state-estimation) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-c3g775e6-3"] { view-transition-name: title-motion-one-humanoids; }@layer astro { ::view-transition-old(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header class="page top"><a class="top-name" href="/">David Moli</a><nav class="top-nav mono" aria-label="Main"><a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav></header><main><div class="progress" aria-hidden="true"></div><div class="page"><div class="project-head"><a class="mono muted" href="/#projects">All projects</a><h1 data-astro-transition-scope="astro-cxppe5eb-1" class="project-title">Battery state of health and state of charge estimation</h1><p class="project-summary">Master thesis. A neural network estimates how much capacity a lithium-ion cell has lost, and feeds a fast electrochemical model so its state-of-charge estimate stays accurate as the cell ages.</p><p class="project-facts mono">2025, Brussels Faculty of Engineering, Master thesis, 17/20</p><div data-astro-transition-scope="astro-bh6xpmuz-2" class="project-media"><img src="/media/thesis/banner.png" alt="Battery state of health and state of charge estimation"></div></div><article class="prose"><p>Full title: <em>Combined electrochemical and machine learning based modelling of a battery cell including aging effects.</em></p>
+<h2 id="the-problem">The problem</h2>
+<p>A battery management system has to know two things: how much charge is left (state of charge) and how much capacity the cell has lost with age (state of health). Detailed electrochemical models get both right but are too slow to run on a battery controller. Simple models are fast, but they drift as the cell ages.</p>
+<h2 id="approach">Approach</h2>
+<figure>
+  <img class="plot" src="/media/thesis/pipeline.png" width="1800" height="746" alt="Pipeline: a detailed battery model generates synthetic data, health indicators are extracted and selected, a trained network predicts capacity, and a simple model uses it to estimate state of charge" loading="lazy" />
+  <figcaption>The pipeline, from synthetic data to the state-of-charge estimate.</figcaption>
+</figure>
+<ul>
+<li>Generated synthetic aging data with the Doyle-Fuller-Newman model in PyBaMM: constant-current, constant-voltage charging, discharges at 0.5C, 1C and 2C, and a dynamic current profile.</li>
+<li>Extracted seven health indicators from the 4.1 to 4.2 V part of the charging curve, and kept the ones that correlate best with capacity.</li>
+<li>Trained a feedforward network and an LSTM to predict state of health from those indicators.</li>
+<li>Fed the prediction into a Single Particle Model, so its state-of-charge estimate follows the aging of the cell.</li>
+</ul>
+<figure class="duo">
+  <img class="plot" src="/media/thesis/charging-curves.png" width="1200" height="742" alt="Charging voltage curves at cycles 1 to 200, shifting left as the cell ages" loading="lazy" />
+  <img class="plot" src="/media/thesis/correlation.png" width="1200" height="742" alt="Pearson correlation of each health indicator with state of health" loading="lazy" />
+  <figcaption>The charging curve shifts as the cell ages. On the right, how strongly each health indicator correlates with state of health.</figcaption>
+</figure>
+<h2 id="results">Results</h2>
+<p>Both networks reach about 2% error on a dynamic profile they never saw in training. I kept the feedforward network: it is faster and more consistent across the whole test set.</p>
+<figure>
+  <img class="plot" src="/media/thesis/soh-prediction.png" alt="Predicted and actual state of health over 70 cycles of the dynamic profile" width="1600" height="989" loading="lazy" />
+  <figcaption>Predicted and actual state of health on the unseen dynamic profile, feedforward network.</figcaption>
+</figure>
+<p>With the predicted state of health, the Single Particle Model’s state-of-charge error drops 6.6 times on the worst-case cycle, for almost no extra computation (46 ms per cycle, against 45.8 ms).</p>
+<figure>
+  <img class="plot" src="/media/thesis/soc-estimation.png" width="1200" height="742" alt="State of charge over time: the enhanced model follows the reference, the classic model drifts" loading="lazy" />
+  <figcaption>State of charge at cycle 57. The enhanced model follows the reference, the classic one drifts.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health, feedforward</td>
+<td>2.02% RMSE, 0.14 ms per prediction</td>
+</tr>
+<tr>
+<td>Health, LSTM</td>
+<td>2.10% RMSE, 0.37 ms per prediction</td>
+</tr>
+<tr>
+<td>Charge, classic model</td>
+<td>0.42% RMSE</td>
+</tr>
+<tr>
+<td>Charge, with predicted health</td>
+<td>0.06% RMSE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Limits</h2>
+<p>All the data is synthetic, generated with the Doyle-Fuller-Newman model. The method was not tested on real cells.</p>
+<h2 id="beyond-the-written-thesis">Beyond the written thesis</h2>
+<p>I also implemented an Extended Kalman Filter on the reduced-order model for state-of-charge estimation. It did not make it into the written thesis, which lists it as future work.</p>
+<p class="prose-tools mono">Tools: Python, PyBaMM, PyTorch, Neural networks, LSTM, EKF</p></article><a class="next" href="/projects/motion-one-humanoids/"><span class="mono muted">Next project</span><span data-astro-transition-scope="astro-c3g775e6-3" class="next-title">Humanoids on factory floors</span></a></div></main><footer class="page"><div class="foot mono"><span>David Moli, Brussels, Belgium, <span data-clock></span> local time</span><span class="foot-links"><a href="mailto:david-moli@outlook.com">Email</a><a href="https://www.linkedin.com/in/david-moli/">LinkedIn</a><a href="https://github.com/davmoli">GitHub</a></span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CJGOhVdy.js"></script></body></html>

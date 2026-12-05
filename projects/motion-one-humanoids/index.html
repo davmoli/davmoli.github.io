@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Humanoid robots on factory floors | David Moli</title><meta name="description" content="Software for humanoid robots working on customer lines."><meta property="og:title" content="Humanoid robots on factory floors | David Moli"><meta property="og:description" content="Software for humanoid robots working on customer lines."><meta property="og:type" content="website"><meta property="og:site_name" content="David Moli"><meta property="og:url" content="https://davmoli.github.io/projects/motion-one-humanoids/"><meta property="og:image" content="https://davmoli.github.io/media/motion/motion-deploy.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://davmoli.github.io/media/motion/motion-deploy.jpg"><link rel="canonical" href="https://davmoli.github.io/projects/motion-one-humanoids/"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/Base.ywZvEwvE.css"><style>[data-astro-transition-scope="astro-cxppe5eb-1"] { view-transition-name: title-motion-one-humanoids; }@layer astro { ::view-transition-old(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-cxppe5eb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-cxppe5eb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bh6xpmuz-2"] { view-transition-name: cover-motion-one-humanoids; }@layer astro { ::view-transition-old(cover-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-motion-one-humanoids) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bh6xpmuz-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bh6xpmuz-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-c3g775e6-3"] { view-transition-name: title-ixi-golf-trolley; }@layer astro { ::view-transition-old(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-ixi-golf-trolley) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-c3g775e6-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-c3g775e6-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header class="page top"><a class="top-name" href="/">David Moli</a><nav class="top-nav mono" aria-label="Main"><a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav></header><main><div class="progress" aria-hidden="true"></div><div class="page"><div class="project-head"><a class="mono muted" href="/#projects">All projects</a><h1 data-astro-transition-scope="astro-cxppe5eb-1" class="project-title">Humanoid robots on factory floors</h1><p class="project-summary">Software for humanoid robots working on customer lines.</p><p class="project-facts mono">2026 – now, Motion One, Robotics Engineer. See <a href="https://motion.one/en">motion.one</a></p><div data-astro-transition-scope="astro-bh6xpmuz-2" class="project-media"><img src="/media/motion/motion-deploy.jpg" alt="Humanoid robots on factory floors"></div></div><article class="prose"><p>Motion One puts humanoid robots to work on customers’ production lines and runs them as a service, for one monthly fee. Pilots are live today in three areas: feeding an air compressor line, packing tableware, and palletizing tote boxes.</p>
+<figure>
+  <img src="/media/motion/motion-customer-line.jpg" alt="A humanoid robot packing tableware on a customer's production line, with operators watching" width="1400" height="1050" loading="lazy" />
+  <figcaption>A robot packing tableware on a customer's line. Photo and the image above: Motion One.</figcaption>
+</figure>
+<h2 id="what-i-do">What I do</h2>
+<ul>
+<li><strong>Lead.</strong> I co-lead a team of 4 engineers and I am responsible for the technical vision. That covers planning, code review, hiring and customer contact.</li>
+<li><strong>Software.</strong> I built the robot application software from scratch.</li>
+<li><strong>Two ways to do a task.</strong> Scripted cycles, and policies learned from demonstrations by imitation and reinforcement learning. I work on both, and both run on the same robots.</li>
+<li><strong>Pilots.</strong> I ran two pilots on dexterous pick-and-place, including fitting parts to millimeter precision: one with four use cases, one with a single use case.</li>
+<li><strong>Hardware.</strong> I am in charge of the robot hardware and the grippers used for each task.</li>
+<li><strong>Feasibility.</strong> When a customer shows us a task, I assess whether a humanoid can do it today.</li>
+</ul>
+<h2 id="behavior-trees">Behavior trees</h2>
+<p>I write the scripted cycles as behavior trees. A tree keeps a cycle readable and makes failure handling explicit: what to retry, what to fall back to, and when to stop and ask a person. Try the two buttons under the tree to make it fail.</p>
+<figure class="bt" data-bt>
+  <svg viewBox="0 0 920 338" role="img" aria-label="A behavior tree for a pick-and-place cycle, running live: nodes change as the tree is ticked">
+    <g class="bt-edges">
+      <path data-edge="find" d="M 460 54 L 115 104" />
+      <path data-edge="retry" d="M 460 54 L 345 104" />
+      <path data-edge="move" d="M 460 54 L 575 104" />
+      <path data-edge="place" d="M 460 54 L 805 104" />
+      <path data-edge="seen" d="M 115 144 L 60 194" />
+      <path data-edge="search" d="M 115 144 L 170 194" />
+      <path data-edge="grasp" d="M 345 144 V 194" />
+      <path data-edge="reach" d="M 345 234 L 265 284" />
+      <path data-edge="close" d="M 345 234 V 284" />
+      <path data-edge="held" d="M 345 234 L 425 284" />
+      <path data-edge="put" d="M 805 144 L 750 194" />
+      <path data-edge="help" d="M 805 144 L 860 194" />
+    </g>
+    <g class="bt-node" data-node="root"><rect x="385" y="14" width="150" height="40" rx="4" /><text x="460" y="39">→  Pick and place</text></g>
+    <g class="bt-node" data-node="find"><rect x="60" y="104" width="110" height="40" rx="4" /><text x="115" y="129">?  Find part</text></g>
+    <g class="bt-node" data-node="retry"><rect x="280" y="104" width="130" height="40" rx="4" stroke-dasharray="5 4" /><text x="345" y="129">Retry up to 3×</text></g>
+    <g class="bt-node" data-node="move"><rect x="510" y="104" width="130" height="40" rx="4" /><text x="575" y="129">Move to plate</text></g>
+    <g class="bt-node" data-node="place"><rect x="750" y="104" width="110" height="40" rx="4" /><text x="805" y="129">?  Place</text></g>
+    <g class="bt-node" data-node="seen"><rect x="8" y="194" width="104" height="40" rx="20" /><text x="60" y="219">Part seen?</text></g>
+    <g class="bt-node" data-node="search"><rect x="118" y="194" width="104" height="40" rx="4" /><text x="170" y="219">Search</text></g>
+    <g class="bt-node" data-node="grasp"><rect x="295" y="194" width="100" height="40" rx="4" /><text x="345" y="219">→  Grasp</text></g>
+    <g class="bt-node" data-node="put"><rect x="698" y="194" width="104" height="40" rx="4" /><text x="750" y="219">Place part</text></g>
+    <g class="bt-node" data-node="help"><rect x="808" y="194" width="104" height="40" rx="4" /><text x="860" y="219">Get help</text></g>
+    <g class="bt-node" data-node="reach"><rect x="228" y="284" width="74" height="40" rx="4" /><text x="265" y="309">Reach</text></g>
+    <g class="bt-node" data-node="close"><rect x="308" y="284" width="74" height="40" rx="4" /><text x="345" y="309">Close</text></g>
+    <g class="bt-node" data-node="held"><rect x="388" y="284" width="74" height="40" rx="20" /><text x="425" y="309">Held?</text></g>
+  </svg>
+  <div class="bt-bar mono">
+    <span class="bt-status" data-bt-status>Waiting to start.</span>
+    <span class="bt-tick" data-bt-tick></span>
+    <button type="button" data-bt-run hidden>Run one cycle</button>
+    <button type="button" data-bt-fail="grasp" aria-pressed="false">Make the grasp slip</button>
+    <button type="button" data-bt-fail="place" aria-pressed="false">Block the plate</button>
+  </div>
+  <figcaption>A behavior tree running in your browser on a made-up task, not a tree from production. Orange: running. Black: succeeded. Grey: failed.</figcaption>
+</figure>
+<h2 id="vision-language-action-models">Vision-language-action models</h2>
+<p>Learned policies are the other half of my work, π0.5 in particular. The model takes camera images, a written instruction and the robot’s state, and returns a short sequence of actions. It is fine-tuned on demonstrations collected by teleoperation, then evaluated on the task before it goes on the line.</p>
+<figure class="live" data-vla>
+  <svg viewBox="0 0 920 326" role="img" aria-label="How a policy that predicts chunks of actions is run, shown live on two joint targets over time: each inference returns 50 future actions, the robot executes part of them while the next chunk is computed, and the switch between chunks can make the targets jump"></svg>
+  <div class="bt-bar">
+    <label class="live-knob">Inference delay <input type="range" min="2" max="15" value="6" aria-label="Inference delay, in actions" /></label>
+    <button type="button" data-vla-rtc aria-pressed="false">Real-time chunking</button>
+    <button type="button" data-vla-say>Change the instruction</button>
+    <span class="bt-status" data-vla-out></span>
+  </div>
+  <figcaption>Action chunks from a made-up policy, not a real model. Solid: executed. Dashed: current chunk. Orange: next chunk being computed. Grey: thrown away. Real-time chunking: Black et al., 2025.</figcaption>
+</figure>
+<h2 id="technologies">Technologies</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robots</td>
+<td>AgiBot G2 (180 cm, 5 kg per arm), Galbot</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>ROS 2, Python, behavior trees</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Vision-language-action models, imitation and reinforcement learning</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>VR teleoperation to collect demonstrations</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>Isaac Sim, Genie Sim, MuJoCo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="on-stage-at-slush">On stage at Slush</h2>
+<p>In November 2026 I ran a live demonstration at the Industrial Renaissance Summit, on day 2 of Slush in Helsinki: a Galbot S1 palletizing crates on stage. Robotics Norway wrote <a href="https://roboticsnorway.org/news/industrial-renaissance-summit-slush">a recap of the summit and of Motion One’s talk</a>.</p>
+<figure class="duo sq">
+  <img src="/media/motion/slush-galbot.webp" alt="Me on stage next to a Galbot S1 robot raising its arm over a table with a grey crate" width="828" height="1104" loading="lazy" />
+  <img src="/media/motion/slush-galbot-2.jpg" alt="Me holding the remote controller next to a Galbot S1 robot with both arms raised" width="1600" height="1420" loading="lazy" />
+  <figcaption>Me with the Galbot S1 at the Industrial Renaissance Summit, Slush 2026: on stage, and off stage with its remote controller. Photos: Lars-Fredrik Forberg / Robotics Norway (left), Slush (right).</figcaption>
+</figure>
+<h2 id="training-at-agibot">Training at AgiBot</h2>
+<p>I trained on the robots at AgiBot, and visited other robotics companies on the same trip, including X Square Robot, UBTECH, Wuji and Orbbec.</p>
+<figure>
+  <img src="/media/motion/agibot-showroom.jpg" alt="AgiBot humanoid robots practising manipulation tasks in a showroom" width="1400" height="875" loading="lazy" />
+  <figcaption>The AgiBot showroom.</figcaption>
+</figure>
+<figure class="quad">
+  <img src="/media/motion/visit-xsquare.jpg" alt="At the X Square Robot reception" width="640" height="800" loading="lazy" />
+  <img src="/media/motion/visit-ubtech.jpg" alt="At UBTECH, next to a humanoid robot" width="640" height="800" loading="lazy" />
+  <img src="/media/motion/visit-wuji.jpg" alt="At the Wuji reception" width="640" height="800" loading="lazy" />
+  <img src="/media/motion/visit-orbbec.jpg" alt="At the Orbbec reception" width="640" height="800" loading="lazy" />
+  <figcaption>Visits to X Square Robot, UBTECH, Wuji and Orbbec.</figcaption>
+</figure>
+<p class="prose-tools mono">Tools: Humanoids, ROS 2, Behavior trees, VLA, Teleoperation</p></article><a class="next" href="/projects/ixi-golf-trolley/"><span class="mono muted">Next project</span><span data-astro-transition-scope="astro-c3g775e6-3" class="next-title">iXi, autonomous golf trolley</span></a></div></main><footer class="page"><div class="foot mono"><span>David Moli, Brussels, Belgium, <span data-clock></span> local time</span><span class="foot-links"><a href="mailto:david-moli@outlook.com">Email</a><a href="https://www.linkedin.com/in/david-moli/">LinkedIn</a><a href="https://github.com/davmoli">GitHub</a></span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CJGOhVdy.js"></script></body></html>
